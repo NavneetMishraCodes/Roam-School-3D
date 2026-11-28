@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doon Public School - 3D Campus Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/campus.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/teacher.js"></script>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loader"></div>
+    <h1>Doon Public School</h1>
+    <p id="loading-progress">Building campus...</p>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div id="ui-overlay">
+    <div class="top-bar">
+      <div class="school-info"><h2>🏫 Doon Public School</h2><p>Dilawarpur Mohammadi Kheri</p></div>
+      <div class="controls-hint"><p>WASD = Move | Mouse = Look | SPACE = Jump | SHIFT = Run | E = Interact</p></div>
+    </div>
+    <div class="compass" id="compass">N<div class="compass-arrow" id="compass-arrow"></div></div>
+    <div id="minimap" class="minimap"><div class="minimap-label">Campus Map</div><svg id="minimap-svg" width="200" height="200"></svg></div>
+    <div id="interaction-prompt" class="interaction-prompt hidden">Press <span class="key">E</span> to interact</div>
+    <div id="location-info" class="location-info hidden">
+      <div class="location-header"><h3 id="location-name">Location</h3><button id="close-location">&times;</button></div>
+      <div id="location-content"></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="instructions-modal" class="modal">
+      <div class="modal-content">
+        <h2>Welcome to Doon Public School Campus</h2>
+        <p>Explore your school in 3D! Walk around labs, classrooms, playground, and meet teachers.</p>
+        <div class="controls-list"><h3>Controls:</h3><ul>
+          <li><strong>W</strong> - Move Forward</li>
+          <li><strong>A</strong> - Move Left</li>
+          <li><strong>S</strong> - Move Backward</li>
+          <li><strong>D</strong> - Move Right</li>
+          <li><strong>Mouse</strong> - Look Around</li>
+          <li><strong>SPACE</strong> - Jump</li>
+          <li><strong>SHIFT</strong> - Run Faster</li>
+          <li><strong>E</strong> - Interact / Talk to Teachers</li>
+          <li><strong>ESC</strong> - Release Mouse / Pause</li>
+        </ul></div>
+        <button id="start-game-btn">Start Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof SchoolGame !== 'undefined') {
+        var game = new SchoolGame();
+        game.init();
+      } else {
+        document.getElementById('loading-progress').textContent = 'Scripts failed to load. Refresh page.';
+      }
+    });
+  </script>
+</body>
+</html>

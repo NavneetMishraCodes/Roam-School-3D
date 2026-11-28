@@ -1,0 +1,14 @@
+{
+  "name": "doon-public-school-3d",
+  "version": "1.0.0",
+  "description": "3D School Campus Game - Doon Public School, Dilawarpur Mohammadi Kheri",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
